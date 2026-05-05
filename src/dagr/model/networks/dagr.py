@@ -30,7 +30,7 @@ class DAGR(YOLOX):
         super().__init__(backbone=backbone, head=head)
 
         if "img_net_checkpoint" in args:
-            state_dict = torch.load(args.img_net_checkpoint)
+            state_dict = torch.load(args.img_net_checkpoint, weights_only=False)
             init_subnetwork(self, state_dict['ema'], "backbone.net.", freeze=True)
             init_subnetwork(self, state_dict['ema'], "head.cnn_head.")
 

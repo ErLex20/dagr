@@ -40,7 +40,7 @@ if __name__ == '__main__':
     pbar.update(1)
 
     assert "checkpoint" in args
-    checkpoint = torch.load(args.checkpoint)
+    checkpoint = torch.load(args.checkpoint, weights_only=False)
     model.load_state_dict(checkpoint['ema'])
     pbar.update(1)
 

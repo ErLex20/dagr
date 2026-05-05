@@ -56,7 +56,7 @@ class Checkpointer:
         path = self.search_for_checkpoint(checkpoint_directory, best)
         assert path is not None, "No checkpoint found in {}".format(checkpoint_directory)
         print("Restoring checkpoint from {}".format(path))
-        checkpoint = torch.load(path)
+        checkpoint = torch.load(path, weights_only=False)
 
         checkpoint['model'] = self.fix_checkpoint(checkpoint['model'])
         checkpoint['ema'] = self.fix_checkpoint(checkpoint['ema'])
